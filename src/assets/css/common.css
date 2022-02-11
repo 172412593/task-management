@@ -25,3 +25,7 @@
 .h100{
     height: 100%;
 }
+
+:root{
+    --headerBackground:#B3C0D1;
+}

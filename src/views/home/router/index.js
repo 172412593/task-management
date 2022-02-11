@@ -20,6 +20,13 @@ const routers=
                     component: ()=>import('@/views/home/page/message'),
                     display:true,
                     icon:'el-icon-message'
+                },
+                {
+                  path:"/home/timeline",
+                  name:'时间线',
+                  component:()=>import('@/views/home/page/timeline'),
+                  display: true,
+                  icon: 'el-icon-timer'
                 }
             ],
             display: true

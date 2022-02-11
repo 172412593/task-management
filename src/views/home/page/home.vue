@@ -6,7 +6,25 @@
         <el-col class="title-container" :span="6">
           <span class="title-text" @click="toggleMenu">Mnutec 智能任务系统</span>
         </el-col>
-        <el-col :span="12">11</el-col>
+        <el-col :span="12">
+          <el-menu :default-active="activeIndex" class="el-menu-demo" mode="horizontal" @select="handleSelect" >
+            <el-menu-item index="1">处理中心</el-menu-item>
+            <el-submenu index="2">
+              <template slot="title">我的工作台</template>
+              <el-menu-item index="2-1">选项1</el-menu-item>
+              <el-menu-item index="2-2">选项2</el-menu-item>
+              <el-menu-item index="2-3">选项3</el-menu-item>
+              <el-submenu index="2-4">
+                <template slot="title">选项4</template>
+                <el-menu-item index="2-4-1">选项1</el-menu-item>
+                <el-menu-item index="2-4-2">选项2</el-menu-item>
+                <el-menu-item index="2-4-3">选项3</el-menu-item>
+              </el-submenu>
+            </el-submenu>
+            <el-menu-item index="3" disabled>消息中心</el-menu-item>
+            <el-menu-item index="4"><a href="https://www.ele.me" target="_blank">订单管理</a></el-menu-item>
+          </el-menu>
+        </el-col>
         <el-col :span="6">
           <div  class="flex item-center" style="height: 60px;justify-content: flex-end">
             <el-avatar :src="img" size="small" class="mr1"></el-avatar>
@@ -17,7 +35,7 @@
         </el-col>
       </el-row>
     </el-header>
-    <el-container style="flex: 1">
+    <el-container style="height:0;flex: 1">
     <el-aside style="width: unset">
       <el-menu style="text-align: left" :collapse="isCollapse" class="side-menu">
         <el-submenu v-for="(item,index) in routers" :key="index" :index="index.toString()" v-show="item.display" >
@@ -32,11 +50,27 @@
         </el-submenu>
       </el-menu>
     </el-aside>
-      <el-main>
-        <router-view>
+      <el-container>
+      <el-main style="height: 100%;" ref="main" >
+        <div style="height: 100%;overflow-y: auto" @scroll="onscroll">
+        <div class="bread" :style="scrollTop>0?'box-shadow: rgb(204, 204, 204) 0px 2px 4px 0px;':''">
+          <el-breadcrumb separator="/">
+            <el-breadcrumb-item :to="{ path: '/' }">首页</el-breadcrumb-item>
+            <el-breadcrumb-item><a href="/">活动管理</a></el-breadcrumb-item>
+            <el-breadcrumb-item>活动列表</el-breadcrumb-item>
+            <el-breadcrumb-item>活动详情</el-breadcrumb-item>
+          </el-breadcrumb>
+        </div>
+        <router-view >
 
         </router-view>
+        </div>
+
       </el-main>
+      <el-footer>
+        <a href="https://beian.miit.gov.cn/">蜀ICP备19005116号-1</a>
+      </el-footer>
+      </el-container>
     </el-container>
 
   </el-container>
@@ -51,14 +85,19 @@ export default {
     return {
       routers,
       img:"https://cube.elemecdn.com/3/7c/3ea6beec64369c2642b92c6726f1epng.png",
-      isCollapse:true
+      isCollapse:true,
+      scrollTop:0
     }
   },mounted() {
 
   },
+
   methods:{
     toggleMenu(){
       this.isCollapse = !this.isCollapse;
+    },
+    onscroll(e){
+      this.scrollTop = e.target.scrollTop
     }
   }
 }
@@ -67,13 +106,21 @@ export default {
 <style scoped>
 @import "../../../assets/css/common.css";
 
-.el-header, .el-footer {
-  background-color: #B3C0D1;
+.el-header {
+  background-color: var(--headerBackground);
   color: #333;
   text-align: center;
   line-height: 60px;
 }
+.el-footer{
+  background-color: #e1e4e8;
+  line-height: 60px;
 
+}
+.el-footer a{
+  text-decoration: none;
+  color: black;
+}
 .el-aside {
   background-color: #D3DCE6;
   color: #333;
@@ -106,5 +153,18 @@ padding: 5px 10px;
 
 .side-menu:not(.el-menu--collapse){
   width: 200px;
+}
+
+.el-menu-demo{
+  background-color: var(--headerBackground);;
+}
+
+.bread{
+  z-index: 1;
+  position: sticky;
+  top: 0;
+  transition: box-shadow .5s;
+  padding-bottom: 10px;
+  background-color: #E9EEF3;
 }
 </style>
