@@ -156,9 +156,15 @@ padding: 5px 10px;
 }
 
 .el-menu-demo{
-  background-color: var(--headerBackground);;
+  background-color: var(--headerBackground);
+  overflow: hidden;
+  height: var(--headerHeight);
 }
 
+
+.el-menu.el-menu--horizontal{
+  border: 0;
+}
 .bread{
   z-index: 1;
   position: sticky;

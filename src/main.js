@@ -3,7 +3,8 @@ import App from './App.vue'
 import routes from './routers'
 import VueRouter from 'vue-router'
 import {useElementUI} from "@/ui/elment";
-
+import axios from 'axios'
+Vue.prototype.$axios = axios
 useElementUI(Vue)
 Vue.config.productionTip = false
 Vue.use(VueRouter)

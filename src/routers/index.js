@@ -1,6 +1,6 @@
 
 import homeRouter from "@/views/home/router"
-
+import loginRouter from "@/views/login/router"
 
 
 let routers = [];
@@ -11,6 +11,7 @@ function concat(router){
 
 
 concat(homeRouter)
+concat(loginRouter)
 
 export default routers;
 
