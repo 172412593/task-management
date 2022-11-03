@@ -7,7 +7,7 @@
           <span class="title-text" @click="toggleMenu">Mnutec 智能任务系统</span>
         </el-col>
         <el-col :span="12">
-          <el-menu :default-active="activeIndex" class="el-menu-demo" mode="horizontal" @select="handleSelect" >
+          <el-menu :default-active="activeIndex" class="el-menu-demo" mode="horizontal"  >
             <el-menu-item index="1">处理中心</el-menu-item>
             <el-submenu index="2">
               <template slot="title">我的工作台</template>
@@ -61,7 +61,7 @@
             <el-breadcrumb-item>活动详情</el-breadcrumb-item>
           </el-breadcrumb>
         </div>
-        <router-view >
+        <router-view style="height: calc(100% - 24px)">
 
         </router-view>
         </div>
@@ -86,7 +86,8 @@ export default {
       routers,
       img:"https://cube.elemecdn.com/3/7c/3ea6beec64369c2642b92c6726f1epng.png",
       isCollapse:true,
-      scrollTop:0
+      scrollTop:0,
+      activeIndex:'0'
     }
   },mounted() {
 

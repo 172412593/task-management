@@ -11,15 +11,21 @@ const routers=
             path: '/home',
             name:'主页',
             icon:'el-icon-house',
+            redirect: '/home/dashboard',
             component: ()=>import('@/views/home/page/home'),
             children:[
-
                 {
-                    path:"/home/message",
-                    name:'消息',
-                    component: ()=>import('@/views/home/page/message'),
+                    path: "/home/dashboard",
+                    name: 'dashboard',
+                    component: () => import ('@/views/home/page/DashBoard'),
+                    display: false
+                },
+                {
+                    path:"/home/task",
+                    name:'任务',
+                    component: ()=>import('@/views/home/page/Task'),
                     display:true,
-                    icon:'el-icon-message'
+                    icon:'el-icon-document'
                 },
                 {
                   path:"/home/timeline",
