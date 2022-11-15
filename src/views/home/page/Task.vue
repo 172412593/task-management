@@ -1,19 +1,17 @@
 <template>
 <div>
-  <el-row>
-    <el-col :span="8" v-for="(item, index) in tasks" :key="index" :offset="index > 0 ? 2 : 0">
-      <el-card :body-style="{ padding: '0px' }">
-        <img src="https://shadow.elemecdn.com/app/element/hamburger.9cf7b091-55e9-11e9-a976-7f4d0b07eef6.png" class="image">
-        <div style="padding: 14px;">
-          <span>{{ item.title }}</span>
-          <div class="bottom clearfix">
-            <time class="time">{{ currentDate }}</time>
-            <el-button type="text" class="button">操作按钮</el-button>
-          </div>
+  <div class="task-container">
+    <el-card class="task" :body-style="{ padding: '0px',width:'350px' }" v-for="(item,index) in tasks" :key="index">
+      <img src="https://shadow.elemecdn.com/app/element/hamburger.9cf7b091-55e9-11e9-a976-7f4d0b07eef6.png"  height="200px" class="image">
+      <div style="padding: 14px;">
+        <span class="task-title">{{ item.title }}</span>
+        <div class="bottom clearfix">
+          <time class="time">{{ currentDate.toLocaleString() }}</time>
+          <el-button type="text" class="button" @click="gotoDetail(item.id)">查看任务</el-button>
         </div>
-      </el-card>
-    </el-col>
-  </el-row>
+      </div>
+    </el-card>
+  </div>
 </div>
 </template>
 
@@ -42,6 +40,14 @@ export default {
           this.tasks = res.data.data.records;
         }
       })
+    },
+    gotoDetail(id){
+      this.$router.push({
+        name:'任务详情',
+        params:{
+          id:id
+        }
+      })
     }
   }
 }
@@ -63,6 +69,11 @@ export default {
   float: right;
 }
 
+.task-title{
+  font-size: 18px;
+  font-weight: 700;
+}
+
 .image {
   width: 100%;
   display: block;
@@ -76,5 +87,15 @@ export default {
 
 .clearfix:after {
   clear: both
+}
+
+.task-container {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.task{
+  margin: 10px;
 }
 </style>

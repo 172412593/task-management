@@ -36,6 +36,11 @@ const routers=
                 }
             ],
             display: true
+        },
+        {
+            path: '/task/:id',
+            name:'任务详情',
+            component:()=>import('@/views/home/page/TaskDetail')
         }
     ]
 export default routers

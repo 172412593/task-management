@@ -9,3 +9,11 @@ export const register = (data)=>{
 export const getTasks = (pageIndex, pageSize) => {
     return axios.get('/api/task',{params:{pageIndex,pageSize}});
 }
+
+export const getTaskDetail =  (taskId) =>{
+    return axios.get(`/api/task/${taskId}`)
+}
+
+export const updateTask = (id,task)=>{
+    return axios.put(`/api/task/${id}`,task)
+}
