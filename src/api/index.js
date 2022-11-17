@@ -17,3 +17,7 @@ export const getTaskDetail =  (taskId) =>{
 export const updateTask = (id,task)=>{
     return axios.put(`/api/task/${id}`,task)
 }
+
+export const createTask = (param) => {
+    return axios.post('/api/task',param)
+}

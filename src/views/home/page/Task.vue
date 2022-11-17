@@ -12,11 +12,18 @@
       </div>
     </el-card>
   </div>
+  <div class="float-menu" v-show="showFloatMenu" @click="showFloatMenu=false">
+    <div class="float-menu-btn" @click="createTask">创建任务</div>
+    <div class="float-menu-btn">发布任务</div>
+  </div>
+  <div class="float-button" @click="showFloatMenu=!showFloatMenu">
+    <span>+</span>
+  </div>
 </div>
 </template>
 
 <script>
-import {getTasks} from "@/api";
+import {createTask, getTasks} from "@/api";
 
 export default {
   name: "message",
@@ -27,7 +34,8 @@ export default {
         index:0,
         size:6
       },
-      tasks:[]
+      tasks:[],
+      showFloatMenu:false
     };
   },
   mounted() {
@@ -47,6 +55,13 @@ export default {
         params:{
           id:id
         }
+      })
+    },
+    createTask(){
+      createTask({
+        title:'未命名'
+      }).then(res=>{
+        this.gotoDetail(res.data.data.id)
       })
     }
   }
@@ -97,5 +112,48 @@ export default {
 
 .task{
   margin: 10px;
+}
+
+.float-button{
+  position: fixed;
+  bottom: 80px;
+  right: 20px;
+  background: #42b983;
+  color: white;
+  width: 50px;
+  height: 50px;
+  border-radius: 50px;
+  line-height: 50px;
+  font-size: 24px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: rgba(0,0,0,0.3) 0px 2px 15px 2px;
+  transition: all .3s;
+}
+.float-menu{
+  position: fixed;
+  right: 40px;
+  bottom: 130px;
+
+}
+
+.float-menu .float-menu-btn{
+  background: #333333;
+  width: 100px;
+  height: 36px;
+  line-height: 36px;
+  font-size: 18px;
+  color: white;
+  border-radius: 5px;
+  margin-bottom: 10px;
+  cursor: pointer;
+
+}
+
+.float-menu-btn:hover{
+  background: rgba(51, 51, 51, 0.5);
+}
+.float-button:hover{
+  background: #328c68;
 }
 </style>
