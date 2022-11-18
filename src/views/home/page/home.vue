@@ -7,8 +7,8 @@
           <span class="title-text" @click="toggleMenu">Mnutec 智能任务系统</span>
         </el-col>
         <el-col :span="12">
-          <el-menu :default-active="activeIndex" class="el-menu-demo" mode="horizontal"  >
-            <el-menu-item index="1">处理中心</el-menu-item>
+          <el-menu :default-active="activeIndex" class="header-menu" mode="horizontal"  >
+            <el-menu-item index="1" @click="show('dashboard')" >DashBoard</el-menu-item>
             <el-submenu index="2">
               <template slot="title">我的工作台</template>
               <el-menu-item index="2-1">选项1</el-menu-item>
@@ -26,9 +26,9 @@
           </el-menu>
         </el-col>
         <el-col :span="6">
-          <div  class="flex item-center" style="height: 60px;justify-content: flex-end">
+          <div  class="flex item-center" style="height: 60px;justify-content: flex-end;color: white">
             <el-avatar :src="img" size="small" class="mr1"></el-avatar>
-            <span class="mr1">袁青青</span>
+            <span class="mr1" >袁青青</span>
             <i class="el-icon-setting"></i>
           </div>
 
@@ -37,7 +37,7 @@
     </el-header>
     <el-container style="height:0;flex: 1">
     <el-aside style="width: unset">
-      <el-menu style="text-align: left" :collapse="isCollapse" class="side-menu">
+      <el-menu style="text-align: left;border-right: 0" :collapse="isCollapse" class="side-menu">
         <el-submenu v-for="(item,index) in routers" :key="index" :index="index.toString()" v-show="item.display" >
           <template slot="title">
             <i :class="item.icon"></i>
@@ -99,6 +99,9 @@ export default {
     },
     onscroll(e){
       this.scrollTop = e.target.scrollTop
+    },
+    show(name){
+      this.$router.push({name:name})
     }
   }
 }
@@ -123,10 +126,11 @@ export default {
   color: black;
 }
 .el-aside {
-  background-color: #D3DCE6;
+  background-color: white;
   color: #333;
   text-align: center;
   line-height: 200px;
+  border-right: solid 1px #e6e6e6;
 }
 
 .el-main {
@@ -144,12 +148,13 @@ export default {
   font-size: 1rem;
 }
 .title-text{
-padding: 5px 10px;
+  padding: 5px 10px;
   cursor: pointer;
+  border-radius: 5px;
 }
 
 .title-text:hover{
-  background-color: #9ba7b4;
+  background-color: #4592f8;
 }
 
 .side-menu:not(.el-menu--collapse){
@@ -173,5 +178,31 @@ padding: 5px 10px;
   transition: box-shadow .5s;
   padding-bottom: 10px;
   background-color: #E9EEF3;
+}
+
+.header-menu{
+  background: transparent;
+
+}
+
+.header-menu .el-menu-item{
+  color: white;
+}
+
+.header-menu .el-submenu >>> .el-submenu__title{
+  color: white;
+}
+
+.header-menu .el-submenu >>> .el-submenu__title:hover{
+  background: #4592f8;
+}
+.header-menu .is-active{
+  background: #4592f8;
+  color: white;
+}
+
+.header-menu .el-menu-item:hover,.header-menu .el-menu-item:focus{
+  background: #4592f8;
+  color: white;
 }
 </style>

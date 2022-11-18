@@ -1,8 +1,8 @@
 <template>
 <div>
   <div class="task-container">
-    <el-card class="task" :body-style="{ padding: '0px',width:'350px' }" v-for="(item,index) in tasks" :key="index">
-      <img src="https://shadow.elemecdn.com/app/element/hamburger.9cf7b091-55e9-11e9-a976-7f4d0b07eef6.png"  height="200px" class="image">
+    <el-card class="task" :body-style="{ padding: '0px',width:'100%' }" v-for="(item,index) in tasks" :key="index">
+      <img src="../../../assets/img/task.png"   class="image">
       <div style="padding: 14px;">
         <span class="task-title">{{ item.title }}</span>
         <div class="bottom clearfix">
@@ -112,6 +112,7 @@ export default {
 
 .task{
   margin: 10px;
+  width: 22%;
 }
 
 .float-button{
@@ -150,6 +151,18 @@ export default {
 
 }
 
+@media (max-width: 1020px) {
+  .task{
+    width: 30%;
+  }
+}
+
+@media (max-width: 770px) {
+  .task{
+    width: 45%;
+  }
+
+}
 .float-menu-btn:hover{
   background: rgba(51, 51, 51, 0.5);
 }
