@@ -1,34 +1,106 @@
 <template>
 <div class="task-detail">
   <div class="header">
-    <span>{{task.title}}</span>
-    <el-button size="small" @click="saveTask">更新</el-button>
+    <div class="back-btn" @click="$router.back()">
+      <i class="el-icon-back"></i>
+    </div>
+    <div style="flex: 1;text-align: left;margin-left: 10px">
+      <el-input v-if="titleEditMode" @blur="saveTask" v-model="task.title" size="small" style="width: 200px;"></el-input>
+      <span v-else @click="titleEditMode=true">{{task.title}}</span>
+    </div>
+    <el-button size="small" @click="saveTask"  type="primary">更新</el-button>
   </div>
   <div class="content">
     <!-- 富文本编辑器组件 -->
-    <quill-editor class="editor" v-model="task.content" ref="myQuillEditor"></quill-editor>
+    <div class="flex">
+      <quill-editor class="editor" v-model="task.content" :options="editorOption" ref="myQuillEditor"></quill-editor>
+      <div class="right-panel">
+        <div class="panel-container">
+          <div style="background: white;padding: 5px">
+            <i class="el-icon-document-checked" style="margin-right: 10px"></i><span>任务清单</span>
+          </div>
+          <div style="background: rgba(0,0,0,0.1);height: 400px;padding: 5px">
+            <div class="check-item">
+              <el-checkbox>测试1</el-checkbox>
+            </div>
+            <div class="check-item">
+              <el-checkbox>测试2</el-checkbox>
+            </div>
+            <div class="check-item">
+              <el-checkbox>测试3</el-checkbox>
+            </div>
+          </div>
+
+          <div class="item"></div>
+        </div>
+      </div>
+
+    </div>
+    <div class="footer">
+      <span>Hello World</span>
+    </div>
   </div>
+
 </div>
 </template>
 
 <script>
 import {getTaskDetail, updateTask} from "@/api";
-
+import hljs from 'highlight.js'
+import 'highlight.js/styles/vs2015.css'
+const fonts = [
+  'SimSun',
+  'SimHei',
+  'Microsoft-YaHei',
+  'KaiTi',
+  'FangSong'
+]
 export default {
   name: "TaskDetail",
   data(){
     return {
+      titleEditMode:false,
+      task:{id:this.$route.params.id},
+      editorOption:{
+        placeholder:'',
+        modules:{
+          toolbar:{
+            container:[
+              ['bold', 'italic', 'underline', 'strike'], // 加粗 斜体 下划线 删除线 -----['bold', 'italic', 'underline', 'strike']
+              [{ color: [] }, { background: [] }], // 字体颜色、字体背景颜色-----[{ color: [] }, { background: [] }]
+              [{ align: [] }], // 对齐方式-----[{ align: [] }]
+              [{ font: fonts }], // 字体种类-----[{ font: [] }]
+              [{ header: [1, 2, 3, 4, 5, 6, false] }], // 标题
+              [{ direction: 'ltl' }], // 文本方向-----[{'direction': 'rtl'}]
+              [{ direction: 'rtl' }], // 文本方向-----[{'direction': 'rtl'}]
+              [{ indent: '-1' }, { indent: '+1' }], // 缩进-----[{ indent: '-1' }, { indent: '+1' }]
+              [{ list: 'ordered' }, { list: 'bullet' }],
+              // 有序、无序列表-----[{ list: 'ordered' }, { list: 'bullet' }]
+              [{ script: 'sub' }, { script: 'super' }], // 上标/下标-----[{ script: 'sub' }, { script: 'super' }]
+              ['blockquote', 'code-block'], // 引用  代码块-----['blockquote', 'code-block']
+              ['clean'], // 清除文本格式-----['clean']
+              ['link', 'image', 'video'] // 链接、图片、视频-----['link', 'image', 'video']
+            ]
+          },
+          syntax:{
+            highlight:text => hljs.highlightAuto(text).value
+          }
+        }
 
-      task:{id:this.$route.params.id}
+      }
     }
   },
   mounted() {
+
+
     getTaskDetail(this.task.id).then(res=>{
       this.task = res.data.data;
+
     })
   },
   methods:{
     saveTask(){
+      this.titleEditMode=false;
       updateTask(this.task.id,this.task).then(res=>{
         if(res.data.code===200){
           this.$message.success("保存成功")
@@ -41,6 +113,8 @@ export default {
 </script>
 
 <style scoped>
+@import "../../../assets/css/common.css";
+
 .task-detail{
   height: 100%;
   display: flex;
@@ -54,20 +128,67 @@ export default {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  border-bottom: solid 1px #ddd;
+  margin-bottom: 20px;
+  color: white;
+  background: var(--headerBackground);
+}
+
+.header .back-btn{
+  cursor: pointer;
+  border-radius: 5px;
+  padding: 10px 12px;
+}
+
+.back-btn:hover{
+  background: rgba(255,255,255,0.1);
 }
 
 .task-detail .content{
   flex: 1;
   overflow-y: auto;
+  position: relative;
+}
+
+.flex{
+  justify-content: center;
+}
+.right-panel{
+  width: 400px;
+
+}
+
+.right-panel .panel-container{
+  position: sticky;
+  text-align: left;
+  top: 0;
 }
 .content .editor{
+  min-height: 1200px;
+  width: 800px;
+  background: white;
+  box-shadow: 0 0 3px 1px rgb(60 64 67 / 15%);
+  margin-right: 20px;
 
+}
 
+.content .editor >>> .ql-container{
+  height: calc(100% - 66px);
 }
 .content .editor >>> .ql-toolbar{
   position: sticky;
   top: 0;
   z-index: 1;
   background: white;
+}
+
+.footer{
+
+  height: 40px;
+  line-height: 40px;
+}
+
+.task-detail{
+  background: #E9EEF3;
 }
 </style>

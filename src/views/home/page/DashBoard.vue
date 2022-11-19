@@ -57,6 +57,8 @@ export default {
   min-width: 1000px;
 }
 
+
+
 .info-card{
   display: flex;
   padding: 2%;

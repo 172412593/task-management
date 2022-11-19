@@ -2,7 +2,7 @@
 <div>
   <div class="task-container">
     <el-card class="task" :body-style="{ padding: '0px',width:'100%' }" v-for="(item,index) in tasks" :key="index">
-      <img src="../../../assets/img/task.png"   class="image">
+      <img src="../../../assets/img/task.png"  class="image">
       <div style="padding: 14px;">
         <span class="task-title">{{ item.title }}</span>
         <div class="bottom clearfix">
@@ -76,7 +76,10 @@ export default {
 
 .bottom {
   margin-top: 13px;
-  line-height: 12px;
+
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
 }
 
 .button {
@@ -92,6 +95,9 @@ export default {
 .image {
   width: 100%;
   display: block;
+  height: 200px;
+  overflow-y: hidden;
+  object-fit: cover;
 }
 
 .clearfix:before,
@@ -106,12 +112,13 @@ export default {
 
 .task-container {
   display: flex;
-  justify-content: space-between;
   flex-wrap: wrap;
 }
 
+
+
 .task{
-  margin: 10px;
+  margin: 1.4%;
   width: 22%;
 }
 
@@ -151,14 +158,16 @@ export default {
 
 }
 
-@media (max-width: 1020px) {
+@media (max-width: 1100px) {
   .task{
+    margin: 1.5%;
     width: 30%;
   }
 }
 
-@media (max-width: 770px) {
+@media (max-width: 820px) {
   .task{
+    margin: 2%;
     width: 45%;
   }
 

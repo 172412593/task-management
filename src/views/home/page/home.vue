@@ -87,7 +87,7 @@ export default {
       img:"https://cube.elemecdn.com/3/7c/3ea6beec64369c2642b92c6726f1epng.png",
       isCollapse:true,
       scrollTop:0,
-      activeIndex:'0'
+      activeIndex:'1'
     }
   },mounted() {
 
@@ -101,7 +101,9 @@ export default {
       this.scrollTop = e.target.scrollTop
     },
     show(name){
-      this.$router.push({name:name})
+      if(this.$route.name!==name) {
+        this.$router.push({name: name})
+      }
     }
   }
 }
