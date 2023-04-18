@@ -1,9 +1,16 @@
-import Vue from 'vue'
-const axios = Vue.prototype.$axios;
-axios.defaults.baseURL='http://localhost:8080'
+import axios from "axios";
+import {config} from "@/config";
+
+axios.defaults.baseURL=config.baseURL;
+
+
 
 export const register = (data)=>{
-    return axios.post('/register',data);
+    return axios.post('/api/register',data);
+}
+
+export const getUserInfo = () => {
+    return axios.get('/api/user-info');
 }
 
 export const getTasks = (pageIndex, pageSize) => {

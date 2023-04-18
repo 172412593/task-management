@@ -16,22 +16,34 @@
       <quill-editor class="editor" v-model="task.content" :options="editorOption" ref="myQuillEditor"></quill-editor>
       <div class="right-panel">
         <div class="panel-container">
-          <div style="background: white;padding: 5px">
-            <i class="el-icon-document-checked" style="margin-right: 10px"></i><span>任务清单</span>
+          <div class="panel">
+            <div class="panel-title">
+              <i class="el-icon-document-checked" style="margin-right: 10px"></i><span>任务清单</span>
+            </div>
+            <div class="panel-content">
+              <div class="check-item">
+                <el-checkbox>测试1</el-checkbox>
+              </div>
+              <div class="check-item">
+                <el-checkbox>测试2</el-checkbox>
+              </div>
+              <div class="check-item">
+                <el-checkbox>测试3</el-checkbox>
+              </div>
+            </div>
           </div>
-          <div style="background: rgba(0,0,0,0.1);height: 400px;padding: 5px">
-            <div class="check-item">
-              <el-checkbox>测试1</el-checkbox>
+          <div class="panel">
+            <div class="panel-title">
+              <span>前置任务</span>
             </div>
-            <div class="check-item">
-              <el-checkbox>测试2</el-checkbox>
-            </div>
-            <div class="check-item">
-              <el-checkbox>测试3</el-checkbox>
+            <div class="panel-content">
+              <span>任务名</span>
+              <el-button type="text" size="small">查看</el-button>
             </div>
           </div>
-
-          <div class="item"></div>
+          <div>
+            <iframe src="//player.bilibili.com/player.html?aid=474676934&bvid=BV1GK411S7s8&cid=877591396&page=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true" width="100%" height="230px"> </iframe>
+          </div>
         </div>
       </div>
 
@@ -191,4 +203,42 @@ export default {
 .task-detail{
   background: #E9EEF3;
 }
+
+.panel{
+  box-shadow: 0 0 3px 1px rgb(60 64 67 / 15%);
+  margin-bottom: 20px;
+}
+
+.panel .panel-title{
+  background: #ffca7c;
+  padding: 5px;
+  color: black;
+
+}
+
+.panel .panel-content{
+  background: #ffe5ab;
+  padding: 5px;
+  font-size: 16px;
+}
+
+
+.panel-content >>> .el-checkbox__inner{
+  width: 16px;
+  height: 16px;
+}
+
+.panel-content >>> .el-checkbox__inner::after{
+  top: 2px;
+  left: 5px;
+}
+
+.panel-content >>> .el-checkbox__input.is-checked+.el-checkbox__label{
+  text-decoration:line-through;
+}
+
+.panel-content >>> .el-checkbox__label{
+  font-size: 16px;
+}
+
 </style>

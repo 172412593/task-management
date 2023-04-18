@@ -27,8 +27,8 @@
         </el-col>
         <el-col :span="6">
           <div  class="flex item-center" style="height: 60px;justify-content: flex-end;color: white">
-            <el-avatar :src="img" size="small" class="mr1"></el-avatar>
-            <span class="mr1" >袁青青</span>
+            <el-avatar :src="user.headImgUrl" size="small" class="mr1"></el-avatar>
+            <span class="mr1" >{{user.nickname}}</span>
             <i class="el-icon-setting"></i>
           </div>
 
@@ -87,7 +87,8 @@ export default {
       img:"https://cube.elemecdn.com/3/7c/3ea6beec64369c2642b92c6726f1epng.png",
       isCollapse:true,
       scrollTop:0,
-      activeIndex:'1'
+      activeIndex:'1',
+      user:this.$store.state.userInfo
     }
   },mounted() {
 
