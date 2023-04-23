@@ -9,6 +9,10 @@ export const register = (data)=>{
     return axios.post('/api/register',data);
 }
 
+export const login = (data) => {
+    return axios.post('/api/login',data)
+}
+
 export const getUserInfo = () => {
     return axios.get('/api/user-info');
 }

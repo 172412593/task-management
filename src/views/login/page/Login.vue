@@ -1,12 +1,12 @@
 <template>
 <div style="height: 100%;display: flex">
   <div class="login-container">
-    <h2>注册</h2>
+    <h2>登录</h2>
    <el-form>
      <el-form-item label="用户名" label-width="80px"><el-input style="width: 200px" v-model="data.username"></el-input></el-form-item>
      <el-form-item label="密码" label-width="80px"><el-input style="width: 200px" v-model="data.password" show-password></el-input></el-form-item>
      <div>
-       <el-button type="primary" @click="register">登录</el-button>
+       <el-button type="primary" @click="login">登录</el-button>
      </div>
    </el-form>
   </div>
@@ -14,11 +14,11 @@
 </template>
 
 <script>
-import {register} from "@/api";
+import {login} from "@/api";
 // import {config} from "@/config";
 
 export default {
-  name: "register",
+  name: "login",
   data(){
     return {
       data:{
@@ -30,12 +30,18 @@ export default {
     }
   },
   mounted() {
-    window.location.href='http://www.baidu.com';
+
   },
   methods:{
-    register(){
-      register(this.data).then(res=>{
-        console.log(res)
+    login(){
+        let form = new FormData()
+        form.set("username",this.data.username)
+        form.set("password",this.data.password)
+      login(form).then(res=>{
+          console.log(res.data)
+        if(res.data.code===200){
+            this.$router.push("/")
+        }
       })
     }
 

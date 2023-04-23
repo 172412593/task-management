@@ -29,7 +29,7 @@
           <div  class="flex item-center" style="height: 60px;justify-content: flex-end;color: white">
             <el-avatar :src="user.headImgUrl" size="small" class="mr1"></el-avatar>
             <span class="mr1" >{{user.nickname}}</span>
-            <i class="el-icon-setting"></i>
+            <i class="el-icon-setting" @click="gotoUserProfile"></i>
           </div>
 
         </el-col>
@@ -105,6 +105,11 @@ export default {
       if(this.$route.name!==name) {
         this.$router.push({name: name})
       }
+    },
+    gotoUserProfile(){
+        this.$router.push({
+          name:'用户信息'
+        })
     }
   }
 }
@@ -207,5 +212,9 @@ export default {
 .header-menu .el-menu-item:hover,.header-menu .el-menu-item:focus{
   background: #4592f8;
   color: white;
+}
+
+.el-icon-setting{
+    cursor: pointer;
 }
 </style>

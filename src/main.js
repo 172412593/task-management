@@ -11,7 +11,7 @@ import 'quill/dist/quill.core.css'
 import 'quill/dist/quill.snow.css'
 import 'quill/dist/quill.bubble.css'
 import {getUserInfo} from "@/api";
-import {config} from "@/config";
+
 Vue.prototype.$store = store;
 Vue.use(VueQuillEditor, /* { default global options } */)
 useElementUI(Vue)
@@ -22,6 +22,7 @@ const router = new VueRouter({
 })
 
 router.beforeEach((to,from,next)=>{
+  if(to.name==='登陆')next()
   if(store.state.userInfo===null){
     getUserInfo().then(res=>{
       if(res.status===200) {
@@ -29,13 +30,15 @@ router.beforeEach((to,from,next)=>{
           store.commit('updateUserInfo', res.data.data)
           next();
         }else {
-          window.location.href=config.loginURL
+          next({name:'登陆'})
         }
       }
       else{
-        window.location.href=config.loginURL
+        next({name:'登陆'})
       }
 
+    }).catch(()=>{
+      next({name:'登陆'})
     })
   }else {
     next()

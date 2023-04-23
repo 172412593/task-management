@@ -9,7 +9,7 @@ const routers=
         },
         {
             path: '/home',
-            name:'主页',
+            name:'首页',
             icon:'el-icon-house',
             redirect: '/home/dashboard',
             component: ()=>import('@/views/home/page/home'),
@@ -41,6 +41,11 @@ const routers=
             path: '/task/:id',
             name:'任务详情',
             component:()=>import('@/views/home/page/TaskDetail')
+        },
+        {
+            path: '/userProfile',
+            name:'用户信息',
+            component:()=>import('@/views/home/page/UserProfile.vue')
         }
     ]
 export default routers
