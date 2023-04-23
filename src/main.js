@@ -5,6 +5,8 @@ import VueRouter from 'vue-router'
 import {useElementUI} from "@/ui/elment";
 import VueQuillEditor from 'vue-quill-editor'
 import store from './store'
+import Echarts from "vue-echarts";
+import 'echarts'
 
 // require styles 导入富文本编辑器对应的样式
 import 'quill/dist/quill.core.css'
@@ -17,6 +19,7 @@ Vue.use(VueQuillEditor, /* { default global options } */)
 useElementUI(Vue)
 Vue.config.productionTip = false
 Vue.use(VueRouter)
+Vue.component('VueEcharts',Echarts)
 const router = new VueRouter({
   routes // (缩写) 相当于 routes: routes
 })
